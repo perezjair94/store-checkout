@@ -65,6 +65,16 @@ describe('buildAdapters', () => {
     );
   });
 
+  it('stores class instances (validated DTOs) as plain DynamoDB maps', () => {
+    const repo = buildAdapters(loadConfig(ENV)).deliveries as unknown as {
+      client: { config: { translateConfig: { marshallOptions: Record<string, boolean> } } };
+    };
+    expect(repo.client.config.translateConfig.marshallOptions).toMatchObject({
+      removeUndefinedValues: true,
+      convertClassInstanceToMap: true,
+    });
+  });
+
   it('generates unique ids and short codes', () => {
     const { ids, clock } = buildAdapters(loadConfig({ ...ENV, PERSISTENCE: 'memory' }));
     expect(ids.uuid()).not.toBe(ids.uuid());
