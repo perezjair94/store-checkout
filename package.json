@@ -1,0 +1,14 @@
+{
+  "name": "store-checkout",
+  "private": true,
+  "packageManager": "pnpm@12.28.0",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "dev:api": "pnpm --filter backend start:dev",
+    "dev:web": "pnpm --filter frontend dev",
+    "test": "pnpm -r test",
+    "test:cov": "pnpm -r test:cov",
+    "lint": "pnpm -r lint",
+    "build": "pnpm -r build"
+  }
+}
