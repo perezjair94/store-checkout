@@ -60,6 +60,9 @@ describe('buildAdapters', () => {
   it('plugs the adapters chosen by PERSISTENCE', () => {
     expect(buildAdapters(loadConfig({ ...ENV, PERSISTENCE: 'memory' })).products).toBeInstanceOf(InMemoryProductRepository);
     expect(buildAdapters(loadConfig(ENV)).products).toBeInstanceOf(DynamoProductRepository);
+    expect(buildAdapters(loadConfig({ ...ENV, DYNAMODB_ENDPOINT: 'http://localhost:8000' })).products).toBeInstanceOf(
+      DynamoProductRepository,
+    );
   });
 
   it('generates unique ids and short codes', () => {
