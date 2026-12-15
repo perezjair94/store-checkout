@@ -1,0 +1,77 @@
+.page {
+  width: min(1120px, 100%);
+  margin: 0 auto;
+  padding: 1.25rem 1rem 3rem;
+}
+
+.hero {
+  padding: 0.5rem 0.25rem 1.5rem;
+}
+
+.kicker {
+  margin: 0 0 0.25rem;
+  color: var(--accent-strong);
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.9rem, 7vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.lead {
+  max-width: 36ch;
+  margin: 0.6rem 0 0;
+  color: var(--ink-soft);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  gap: 1.25rem;
+}
+
+.skeleton {
+  height: 440px;
+  border-radius: var(--radius-l);
+  background: linear-gradient(100deg, #ebe7e0 40%, #f6f4f0 50%, #ebe7e0 60%) 0 0 / 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+.error {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-m);
+  background: var(--danger-tint);
+  color: var(--danger);
+}
+
+.error p {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (min-width: 768px) {
+  .page {
+    padding: 2rem 1.5rem 4rem;
+  }
+
+  .hero {
+    padding-bottom: 2.25rem;
+  }
+}

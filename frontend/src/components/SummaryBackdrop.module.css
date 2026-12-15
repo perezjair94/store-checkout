@@ -1,0 +1,202 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--ink);
+  color: #fff;
+  animation: fade 200ms ease both;
+}
+
+/* Back layer: the context of what is being paid. */
+.backLayer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: calc(1.25rem + env(safe-area-inset-top)) 1.25rem 1.5rem;
+}
+
+.backLayer img {
+  width: 64px;
+  height: 64px;
+  border-radius: var(--radius-s);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.backTitle {
+  margin: 0;
+  font-weight: 700;
+}
+
+.backMeta {
+  margin: 0.1rem 0 0;
+  color: rgb(255 255 255 / 70%);
+  font-size: 0.88rem;
+}
+
+/* Front layer: the summary sheet. */
+.frontLayer {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  max-height: calc(100dvh - 7rem);
+  padding: 0.75rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: var(--radius-l) var(--radius-l) 0 0;
+  box-shadow: var(--shadow-2);
+  animation: rise 360ms var(--ease-out) both;
+}
+
+.handle {
+  align-self: center;
+  width: 44px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.title {
+  margin: 0;
+  font-size: 1.25rem;
+}
+
+.lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin: 0;
+}
+
+.lines div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+
+.lines dt {
+  color: var(--ink-soft);
+}
+
+.lines dd {
+  margin: 0;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.lines .total {
+  margin-top: 0.35rem;
+  padding-top: 0.8rem;
+  border-top: 1.5px dashed var(--line);
+}
+
+.total dt {
+  color: var(--ink);
+  font-weight: 800;
+}
+
+.total dd {
+  font-size: 1.35rem;
+  font-weight: 850;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-m);
+  background: var(--paper);
+  font-size: 0.9rem;
+}
+
+.detail {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.detail span {
+  overflow-wrap: anywhere;
+}
+
+.detail svg {
+  flex-shrink: 0;
+}
+
+.brand {
+  height: 1.1rem;
+  width: auto;
+  color: #1a3fa8;
+}
+
+.terms {
+  display: flex;
+  gap: 0.65rem;
+  align-items: flex-start;
+  color: var(--ink-soft);
+  font-size: 0.86rem;
+}
+
+.terms input {
+  width: 20px;
+  height: 20px;
+  margin: 0.1rem 0 0;
+  accent-color: var(--accent);
+  flex-shrink: 0;
+}
+
+.terms a {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.alert {
+  margin: 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-s);
+  background: var(--danger-tint);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+@media (min-width: 640px) {
+  .backdrop {
+    align-items: center;
+  }
+
+  .backLayer,
+  .frontLayer {
+    width: min(560px, 100%);
+  }
+
+  .frontLayer {
+    border-radius: var(--radius-l);
+    margin-bottom: 2rem;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(60px);
+  }
+}

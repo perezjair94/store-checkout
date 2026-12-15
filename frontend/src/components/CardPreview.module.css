@@ -1,0 +1,93 @@
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 340px;
+  aspect-ratio: 1.586;
+  margin: 0 auto;
+  padding: clamp(0.9rem, 4vw, 1.25rem);
+  border-radius: 18px;
+  color: #fff;
+  background: linear-gradient(135deg, #2b2f3d, #14161f 60%);
+  box-shadow: 0 14px 30px rgb(20 22 31 / 28%);
+  overflow: hidden;
+  isolation: isolate;
+  transition: background 400ms ease;
+}
+
+/* Soft light sweep that gives the plastic some depth. */
+.card::before {
+  content: '';
+  position: absolute;
+  inset: -40% -10% auto auto;
+  width: 70%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgb(255 255 255 / 18%), transparent 65%);
+  z-index: -1;
+}
+
+.visa {
+  background: linear-gradient(135deg, #1a3fa8, #0b1f5c 65%);
+}
+
+.mastercard {
+  background: linear-gradient(135deg, #3a3a3a, #111 60%);
+}
+
+.top,
+.bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.chip {
+  width: 2.4rem;
+  height: 1.8rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #f3d77c, #c9a33f);
+}
+
+.logo {
+  height: 1.6rem;
+  width: auto;
+  color: #fff;
+}
+
+.number {
+  margin: 0;
+  font-family: var(--mono);
+  font-size: clamp(1rem, 5.2vw, 1.3rem);
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  text-shadow: 0 1px 1px rgb(0 0 0 / 30%);
+}
+
+.holder,
+.expiry {
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.holder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.expiry {
+  font-family: var(--mono);
+  flex-shrink: 0;
+}
+
+/* Short screens (iPhone SE and landscape phones): leave room for the form. */
+@media (max-height: 700px) {
+  .card {
+    max-width: 260px;
+  }
+}
