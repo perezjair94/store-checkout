@@ -53,7 +53,7 @@ export const loadConfig = (env: Env = process.env): AppConfig => {
       deliveryFeeInCents: integer(env, 'DELIVERY_FEE_IN_CENTS', 1000000),
     },
     dynamo: {
-      region: env.AWS_REGION ?? 'us-east-1',
+      region: env.AWS_REGION ?? 'us-east-2',
       endpoint: env.DYNAMODB_ENDPOINT || undefined,
       tables: {
         products: `${prefix}-products`,

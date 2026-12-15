@@ -24,7 +24,7 @@ describe('loadConfig', () => {
       persistence: 'dynamodb',
       corsOrigins: ['https://a.com', 'https://b.com'],
       fees: { baseFeeInCents: 250000, deliveryFeeInCents: 1000000 },
-      dynamo: { region: 'us-east-1', endpoint: undefined, tables: { products: 'store-checkout-products' } },
+      dynamo: { region: 'us-east-2', endpoint: undefined, tables: { products: 'store-checkout-products' } },
       payment: { apiUrl: 'https://provider.test/v1', timeoutMs: 10000 },
     });
   });

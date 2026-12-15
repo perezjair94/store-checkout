@@ -13,7 +13,7 @@ const endpoint = process.env.DYNAMODB_ENDPOINT ?? 'http://localhost:8000';
 
 const main = async (): Promise<void> => {
   const raw = new DynamoDBClient({
-    region: process.env.AWS_REGION ?? 'us-east-1',
+    region: process.env.AWS_REGION ?? 'us-east-2',
     endpoint,
     credentials: { accessKeyId: 'local', secretAccessKey: 'local' },
   });
