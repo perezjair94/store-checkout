@@ -33,10 +33,10 @@ export const SEED_PRODUCTS: Product[] = [
     imageUrl: '/products/backpack.webp',
   },
   {
-    id: 'prd-brew-coffee-maker',
-    name: 'Brew Pour-Over Kit',
+    id: 'prd-origin-coffee-kit',
+    name: 'Origin Coffee Tasting Kit',
     description:
-      'Borosilicate glass dripper, gooseneck kettle and a 300 g bag of Colombian specialty coffee.',
+      'Two double-wall ceramic cups and three 250 g bags of Colombian specialty coffee from Huila, Nariño and Cauca.',
     priceInCents: 14500000,
     currency: 'COP',
     stock: 3,

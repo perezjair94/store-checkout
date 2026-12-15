@@ -19,6 +19,10 @@ import { MAX_UNITS_PER_ORDER } from '../../../domain/transaction';
 /** Surrounding whitespace is noise from forms; strip it before validating. */
 const Trim = () => Transform(({ value }) => (typeof value === 'string' ? value.trim() : value));
 
+/** An optional field sent empty means "not provided". */
+const EmptyAsMissing = () =>
+  Transform(({ value }) => (typeof value === 'string' && value.trim() === '' ? undefined : value));
+
 const PHONE = /^\+?[0-9]{7,15}$/;
 const NAME = /^[\p{L}][\p{L} .'-]*$/u;
 
@@ -79,12 +83,14 @@ export class DeliveryAddressDto {
   region!: string;
 
   @ApiPropertyOptional({ example: '050021' })
+  @EmptyAsMissing()
   @Trim()
   @IsOptional()
   @Matches(/^[0-9]{4,10}$/, { message: 'postalCode must have 4 to 10 digits' })
   postalCode?: string;
 
   @ApiPropertyOptional({ example: 'Leave it with the doorman' })
+  @EmptyAsMissing()
   @Trim()
   @IsOptional()
   @IsString()

@@ -1,0 +1,152 @@
+.screen {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(480px, 100%);
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 3rem;
+  text-align: center;
+  animation: enter 360ms var(--ease-out) both;
+}
+
+.badge {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+}
+
+.badge svg {
+  width: 42px;
+  height: 42px;
+}
+
+.success {
+  background: var(--success-tint);
+  color: var(--success);
+  animation: pop 420ms var(--ease-out) both;
+}
+
+.danger {
+  background: var(--danger-tint);
+  color: var(--danger);
+  animation: pop 420ms var(--ease-out) both;
+}
+
+.pending {
+  background: var(--warning-tint);
+  color: var(--warning);
+}
+
+.pulse {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: currentColor;
+  animation: pulse 1.2s ease-in-out infinite;
+}
+
+.title {
+  margin: 1.25rem 0 0.35rem;
+  font-size: clamp(1.6rem, 6vw, 2.1rem);
+  letter-spacing: -0.02em;
+}
+
+.text {
+  max-width: 34ch;
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.reason {
+  margin: 0.75rem 0 0;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: 0.85rem;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.receipt {
+  width: 100%;
+  margin: 1.75rem 0 0;
+  padding: 1rem 1.1rem;
+  border-radius: var(--radius-m);
+  background: var(--surface);
+  box-shadow: var(--shadow-1);
+  text-align: left;
+}
+
+.receipt div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.45rem 0;
+}
+
+.receipt div + div {
+  border-top: 1px solid var(--line);
+}
+
+.receipt dt {
+  color: var(--ink-soft);
+}
+
+.receipt dd {
+  margin: 0;
+  font-weight: 650;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+
+.mono {
+  font-family: var(--mono);
+  font-size: 0.9rem;
+}
+
+.alert {
+  width: 100%;
+  margin: 1rem 0 0;
+  padding: 0.8rem 1rem;
+  border-radius: var(--radius-s);
+  background: var(--danger-tint);
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  width: 100%;
+  margin-top: 1.5rem;
+}
+
+.hint {
+  margin: 0.25rem 0 0;
+  color: var(--ink-faint);
+  font-size: 0.82rem;
+}
+
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.6);
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(0.65);
+    opacity: 0.55;
+  }
+}

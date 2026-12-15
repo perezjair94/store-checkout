@@ -73,6 +73,13 @@ describe('HTTP API (e2e, in-memory adapters)', () => {
     expect(delivery.body).toMatchObject({ status: 'ASSIGNED', city: 'Medellin' });
   });
 
+  it('treats empty optional fields as missing', async () => {
+    await http()
+      .post('/api/transactions')
+      .send({ ...CHECKOUT_INPUT, delivery: { ...CHECKOUT_INPUT.delivery, postalCode: '', notes: '  ' } })
+      .expect(201);
+  });
+
   it('validates bodies and ids', async () => {
     const invalid = await http()
       .post('/api/transactions')
