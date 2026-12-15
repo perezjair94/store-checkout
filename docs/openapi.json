@@ -1,0 +1,335 @@
+{
+  "openapi": "3.0.0",
+  "paths": {
+    "/api/products": {
+      "get": {
+        "operationId": "ProductsController_list",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Products with price and units in stock",
+        "tags": [
+          "products"
+        ]
+      }
+    },
+    "/api/products/{id}": {
+      "get": {
+        "operationId": "ProductsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The product"
+          }
+        },
+        "summary": "One product, used to refresh its stock",
+        "tags": [
+          "products"
+        ]
+      }
+    },
+    "/api/checkout/config": {
+      "get": {
+        "operationId": "CheckoutController_config",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Base fee, delivery fee and the terms the customer must accept",
+        "tags": [
+          "checkout"
+        ]
+      }
+    },
+    "/api/transactions": {
+      "post": {
+        "operationId": "TransactionsController_create",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreateTransactionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "summary": "Registers a PENDING transaction and returns its number (reference)",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/transactions/{id}/payments": {
+      "post": {
+        "operationId": "TransactionsController_pay",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayTransactionDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Charges the card token for a PENDING transaction",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/transactions/{id}": {
+      "get": {
+        "operationId": "TransactionsController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Current status; refreshes it with the provider while PENDING",
+        "tags": [
+          "transactions"
+        ]
+      }
+    },
+    "/api/customers/{id}": {
+      "get": {
+        "operationId": "CustomersController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Customer with masked contact data",
+        "tags": [
+          "customers"
+        ]
+      }
+    },
+    "/api/deliveries/{id}": {
+      "get": {
+        "operationId": "DeliveriesController_get",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "summary": "Delivery status: PENDING, ASSIGNED, BACKORDER or CANCELLED",
+        "tags": [
+          "deliveries"
+        ]
+      }
+    },
+    "/api/health": {
+      "get": {
+        "operationId": "SystemController_health",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "system"
+        ]
+      }
+    }
+  },
+  "info": {
+    "title": "Store Checkout API",
+    "description": "Products, customers, transactions and deliveries of the card checkout",
+    "version": "1.0.0",
+    "contact": {}
+  },
+  "tags": [],
+  "servers": [],
+  "components": {
+    "schemas": {
+      "CustomerDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "example": "ana@example.com"
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Ana Gomez"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "example": "3001234567"
+          }
+        },
+        "required": [
+          "email",
+          "fullName",
+          "phoneNumber"
+        ]
+      },
+      "DeliveryAddressDto": {
+        "type": "object",
+        "properties": {
+          "recipientName": {
+            "type": "string",
+            "example": "Ana Gomez"
+          },
+          "phoneNumber": {
+            "type": "string",
+            "example": "3001234567"
+          },
+          "addressLine": {
+            "type": "string",
+            "example": "Calle 10 # 43-12, Apto 501"
+          },
+          "city": {
+            "type": "string",
+            "example": "Medellin"
+          },
+          "region": {
+            "type": "string",
+            "example": "Antioquia"
+          },
+          "postalCode": {
+            "type": "string",
+            "example": "050021"
+          },
+          "notes": {
+            "type": "string",
+            "example": "Leave it with the doorman"
+          }
+        },
+        "required": [
+          "recipientName",
+          "phoneNumber",
+          "addressLine",
+          "city",
+          "region"
+        ]
+      },
+      "CreateTransactionDto": {
+        "type": "object",
+        "properties": {
+          "productId": {
+            "type": "string",
+            "example": "prd-aurora-headphones"
+          },
+          "quantity": {
+            "type": "number",
+            "example": 1,
+            "minimum": 1,
+            "maximum": 5
+          },
+          "customer": {
+            "$ref": "#/components/schemas/CustomerDto"
+          },
+          "delivery": {
+            "$ref": "#/components/schemas/DeliveryAddressDto"
+          }
+        },
+        "required": [
+          "productId",
+          "quantity",
+          "customer",
+          "delivery"
+        ]
+      },
+      "PayTransactionDto": {
+        "type": "object",
+        "properties": {
+          "cardToken": {
+            "type": "string",
+            "description": "Card token created in the browser with the public key",
+            "example": "tok_test_123"
+          },
+          "installments": {
+            "type": "number",
+            "example": 1,
+            "minimum": 1,
+            "maximum": 36
+          },
+          "acceptanceToken": {
+            "type": "string",
+            "description": "Token of the accepted terms, from GET /checkout/config"
+          },
+          "personalDataAuthToken": {
+            "type": "string",
+            "description": "Token of the accepted personal data policy, from GET /checkout/config"
+          }
+        },
+        "required": [
+          "cardToken",
+          "installments",
+          "acceptanceToken",
+          "personalDataAuthToken"
+        ]
+      }
+    }
+  }
+}
