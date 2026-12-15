@@ -63,7 +63,9 @@ export const buildAdapters = (config: AppConfig): Adapters => {
       // DynamoDB Local accepts any credentials; in AWS the Lambda role is used.
       ...(config.dynamo.endpoint ? { credentials: { accessKeyId: 'local', secretAccessKey: 'local' } } : {}),
     }),
-    { marshallOptions: { removeUndefinedValues: true } },
+    // Validated request DTOs are class instances (ValidationPipe transform), e.g. the
+    // delivery address: store them as plain maps instead of rejecting the write.
+    { marshallOptions: { removeUndefinedValues: true, convertClassInstanceToMap: true } },
   );
   const { tables } = config.dynamo;
   return {
