@@ -7,9 +7,9 @@ DynamoDB, and a serverless AWS deployment described as code.
 
 | | |
 | --- | --- |
-| **Live app** | _pending: AWS deployment (see [Deployment](#deployment))_ |
-| **Swagger UI** | `<site>/api/docs` once deployed · [`docs/openapi.json`](docs/openapi.json) (import it into Postman) |
-| **Tests** | Backend 112 tests, 98.9 % statements · Frontend 83 tests, 99.8 % statements |
+| **Live app** | https://d3a40g5w9l5j6d.cloudfront.net |
+| **Swagger UI** | https://d3a40g5w9l5j6d.cloudfront.net/api/docs · [`docs/openapi.json`](docs/openapi.json) (import it into Postman) |
+| **Tests** | Backend 114 tests, 98.9 % statements · Frontend 83 tests, 99.8 % statements |
 
 ## Contents
 
@@ -319,7 +319,7 @@ pnpm --filter infra test
 
 | Suite | Tests | Statements | Branches | Functions | Lines |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Backend | 112 | 98.85 % | 96.08 % | 100 % | 98.67 % |
+| Backend | 114 | 98.85 % | 96.12 % | 100 % | 98.67 % |
 | Frontend | 83 | 99.81 % | 95.29 % | 100 % | 100 % |
 | Infra (CDK assertions) | 4 | n/a | n/a | n/a | n/a |
 
@@ -371,6 +371,10 @@ AWS_PROFILE=<profile> pnpm --filter infra deploy
 The script stores the provider keys in SSM, bundles the API (tsc → esbuild),
 builds the SPA with `VITE_API_URL=/api`, then runs `cdk deploy`. The outputs
 include the site URL and the Swagger URL.
+
+The live app runs in **us-east-2 (Ohio)**: one CloudFront distribution serves
+the SPA from a private S3 bucket (Origin Access Control) and routes `/api/*` to
+the HTTP API, so the browser talks to a single HTTPS origin with no CORS.
 
 ## Decisions and trade-offs
 
