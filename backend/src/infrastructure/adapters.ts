@@ -57,7 +57,12 @@ export const buildAdapters = (config: AppConfig): Adapters => {
     };
   }
   const client = DynamoDBDocumentClient.from(
-    new DynamoDBClient({ region: config.dynamo.region, endpoint: config.dynamo.endpoint }),
+    new DynamoDBClient({
+      region: config.dynamo.region,
+      endpoint: config.dynamo.endpoint,
+      // DynamoDB Local accepts any credentials; in AWS the Lambda role is used.
+      ...(config.dynamo.endpoint ? { credentials: { accessKeyId: 'local', secretAccessKey: 'local' } } : {}),
+    }),
     { marshallOptions: { removeUndefinedValues: true } },
   );
   const { tables } = config.dynamo;

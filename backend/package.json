@@ -4,13 +4,14 @@
   "private": true,
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "start": "node dist/main.js",
-    "start:dev": "nest start --watch",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "start:dev": "nest start --watch --exec \"node --env-file=.env\"",
     "seed": "node dist/infrastructure/persistence/seed/run-seed.js",
     "bundle": "pnpm build && node scripts/bundle-lambda.mjs",
     "typecheck": "tsc --noEmit",
     "test": "jest",
-    "test:cov": "jest --coverage"
+    "test:cov": "jest --coverage",
+    "openapi": "ts-node -P tsconfig.json scripts/export-openapi.ts"
   },
   "jest": {
     "preset": "ts-jest",
@@ -44,6 +45,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-dynamodb": "^3.1190.0",
+    "@aws-sdk/client-ssm": "^3.1190.0",
     "@aws-sdk/lib-dynamodb": "^3.1190.0",
     "@codegenie/serverless-express": "^5.0.0",
     "@nestjs/common": "^11.2.12",
