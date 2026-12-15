@@ -156,7 +156,7 @@ export class StoreCheckoutStack extends Stack {
       },
     });
 
-    // "https://abc.execute-api.us-east-1.amazonaws.com" -> "abc.execute-api.us-east-1.amazonaws.com"
+    // "https://abc.execute-api.us-east-2.amazonaws.com" -> "abc.execute-api.us-east-2.amazonaws.com"
     const apiDomain = Fn.select(2, Fn.split('/', httpApi.apiEndpoint));
 
     const distribution = new Distribution(this, 'distribution', {

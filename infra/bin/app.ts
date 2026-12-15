@@ -8,7 +8,7 @@ if (!paymentApiUrl) throw new Error('PAYMENT_API_URL is required to build the Co
 
 const app = new App();
 new StoreCheckoutStack(app, 'StoreCheckout', {
-  env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: process.env.CDK_DEFAULT_REGION ?? 'us-east-1' },
+  env: { account: process.env.CDK_DEFAULT_ACCOUNT, region: process.env.CDK_DEFAULT_REGION ?? 'us-east-2' },
   prefix: 'store-checkout',
   paymentApiOrigin: new URL(paymentApiUrl).origin,
   lambdaAssetPath: resolve(__dirname, '../../backend/.lambda'),

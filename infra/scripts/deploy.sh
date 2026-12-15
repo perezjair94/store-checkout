@@ -6,7 +6,11 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 PREFIX="store-checkout"
-REGION="${AWS_REGION:-us-east-1}"
+# This account may only create regional resources in us-east-2 (organization SCP).
+REGION="${AWS_REGION:-$(aws configure get region 2>/dev/null || true)}"
+REGION="${REGION:-us-east-2}"
+export AWS_REGION="$REGION" CDK_DEFAULT_REGION="$REGION"
+echo "› Region: $REGION"
 ENV_FILE="$ROOT/backend/.env"
 
 [ -f "$ENV_FILE" ] || { echo "missing $ENV_FILE (copy backend/.env.example)"; exit 1; }
@@ -30,5 +34,5 @@ VITE_API_URL=/api VITE_PAYMENT_API_URL="$PAYMENT_API_URL" VITE_PAYMENT_PUBLIC_KE
 
 echo "› Deploying with CDK"
 cd "$ROOT/infra"
-npx cdk bootstrap --region "$REGION" >/dev/null
+npx cdk bootstrap "aws://$(aws sts get-caller-identity --query Account --output text)/$REGION" >/dev/null
 npx cdk deploy --require-approval never --outputs-file cdk-outputs.json
